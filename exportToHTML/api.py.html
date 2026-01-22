@@ -1,0 +1,50 @@
+<html>
+<head>
+<title>api.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #808080;}
+.s1 { color: #a9b7c6;}
+.s2 { color: #cc7832;}
+.s3 { color: #6a8759;}
+</style>
+</head>
+<body bgcolor="#2b2b2b">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+api.py</font>
+</center></td></tr></table>
+<pre><span class="s0"># This is a sample Python script.</span>
+
+<span class="s0"># Press ⌃R to execute it or replace it with your code.</span>
+<span class="s0"># Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.</span>
+<span class="s2">from </span><span class="s1">typing </span><span class="s2">import </span><span class="s1">Union</span>
+
+<span class="s2">from </span><span class="s1">fastapi </span><span class="s2">import </span><span class="s1">FastAPI</span>
+<span class="s2">from </span><span class="s1">pydantic </span><span class="s2">import </span><span class="s1">BaseModel</span>
+
+<span class="s1">app = FastAPI()</span>
+
+
+<span class="s2">class </span><span class="s1">Item(BaseModel):</span>
+    <span class="s1">name: str</span>
+    <span class="s1">price: float</span>
+    <span class="s1">is_offer: Union[bool</span><span class="s2">, None</span><span class="s1">] = </span><span class="s2">None</span>
+
+
+<span class="s1">@app.get(</span><span class="s3">&quot;/&quot;</span><span class="s1">)</span>
+<span class="s2">def </span><span class="s1">read_root():</span>
+    <span class="s2">return </span><span class="s1">{</span><span class="s3">&quot;Hello&quot;</span><span class="s1">: </span><span class="s3">&quot;World&quot;</span><span class="s1">}</span>
+
+
+<span class="s1">@app.get(</span><span class="s3">&quot;/items/{item_id}&quot;</span><span class="s1">)</span>
+<span class="s2">def </span><span class="s1">read_item(item_id: int</span><span class="s2">, </span><span class="s1">q: Union[str</span><span class="s2">, None</span><span class="s1">] = </span><span class="s2">None</span><span class="s1">):</span>
+    <span class="s2">return </span><span class="s1">{</span><span class="s3">&quot;item_id&quot;</span><span class="s1">: item_id</span><span class="s2">, </span><span class="s3">&quot;q&quot;</span><span class="s1">: q}</span>
+
+
+<span class="s1">@app.put(</span><span class="s3">&quot;/items/{item_id}&quot;</span><span class="s1">)</span>
+<span class="s2">def </span><span class="s1">update_item(item_id: int</span><span class="s2">, </span><span class="s1">item: Item):</span>
+    <span class="s2">return </span><span class="s1">{</span><span class="s3">&quot;item_name&quot;</span><span class="s1">: item.name</span><span class="s2">, </span><span class="s3">&quot;item_id&quot;</span><span class="s1">: item_id}</span></pre>
+</body>
+</html>
